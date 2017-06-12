@@ -1,13 +1,12 @@
-# ArcGIS Online and Portal for ArcGIS Usage:
-## "Token" Authentication 
-### Non-Session Based:
+# "Token" Authentication 
+## Non-Session Based:
 ```python
 import requests
 from requests_arcgis_auth import ArcGISPortalTokenAuth
 r = requests.get(r'https://host/sharing/rest?f=json', auth = ArcGISPortalTokenAuth(username,password))
 ```
 
-### Session Based:
+## Session Based:
 ```python
 import requests
 from requests_arcgis_auth import ArcGISPortalTokenAuth
