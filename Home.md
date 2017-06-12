@@ -12,3 +12,5 @@ Information about the Esri ArcGIS for Server Token authentication can be found a
 Information about the Esri Portal for ArcGIS Token Authentication can be found at: http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Generate_Token/02r3000000m5000000/
 
 Information on python requests can be found at: http://docs.python-requests.org/en/master/
+
+This was developed and tested using the standard python installation bundled with Esri ArcGIS for Desktop 10.3.1 (2.7.8) and the requests API.  
