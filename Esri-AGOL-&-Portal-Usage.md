@@ -28,3 +28,17 @@ The users logged in identity can be leveraged if the client, server, and underly
 from requests_arcgis_auth import ArcGISPortalAuth
 auth = ArcGISPortalAuth()
 ```
+
+# Enterprise Logins via SAML Example
+The **ArcGISPortalSAMLAuth** authentication handler was developed to work with Portal and ArcGIS Online (AGOL) solutions (refereed to an 'Esri portal' from here on) that are federated to the Department of Interior (DOI) Security Assertion Markup Language (SAML) service.  This is an implementation of the Esri "Enterprise Logins" feature of an Esri portal solution.  The authentication to the DOI SAML service is setup to use requests-kerberos authentication with OPTIONAL Mutual Authentication.  This handler could theoretically support other 3rd party SAML services, but has not been developed or tested for that purpose.  
+
+The authentication handler was developed as an *Authorization Code Grant* 'User Login' and will require a "Client ID" of an Esri portal registered application.  Further information of this login workflow can be found at http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Authentication/02r30000009z000000/
+
+```python
+import requests
+from requests_arcgis_auth import ArcGISPortalSAMLAuth
+auth = ArcGISPortalSAMLAuth(client_id)
+s = requests.session()
+s.auth = auth
+s.get("https://org.maps.arcgis.com/sharing/rest/portals/self?f=json")
+```
