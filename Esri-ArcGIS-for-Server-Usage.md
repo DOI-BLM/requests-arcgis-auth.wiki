@@ -1,5 +1,5 @@
 
-# "Token Authentication"
+# Token Authentication
 ## Non-Session Based: 
 ```python
 import requests
