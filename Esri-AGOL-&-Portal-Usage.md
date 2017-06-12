@@ -42,3 +42,5 @@ s = requests.session()
 s.auth = auth
 s.get("https://org.maps.arcgis.com/sharing/rest/portals/self?f=json")
 ```
+
+*** Note: The ArcGISPortalSAMLAuth handler requires the requests_kerberos, requests_ntlm and BeautifulSoup4 modules.  
