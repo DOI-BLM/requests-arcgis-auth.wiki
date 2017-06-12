@@ -1,11 +1,12 @@
-ArcGIS for Server "Token Authentication" Usage (Non-Session Based): 
+# ArcGIS for Server "Token Authentication" Usage:
+## Non-Session Based: 
 ```python
 import requests
 from requests_arcgis_auth import ArcGISServerTokenAuth
 r = requests.get(r'https://host/arcgis/rest/services?f=json', auth=ArcGISServerTokenAuth(username,password))
 ```
 
-ArcGIS for Server "Token" Authentication Usage (Session Based):
+## Session Based:
 ```python
 import requests
 from requests_arcgis_auth import ArcGISServerTokenAuth
@@ -14,7 +15,7 @@ s.auth=ArcGISServerTokenAuth(username,password)
 r = s.get(r'https://host/arcgis/rest/services?f=json')
 ```
 
-ArcGIS Online and Portal for ArcGIS "Token" Authentication Usage:
+# ArcGIS Online and Portal for ArcGIS "Token" Authentication Usage:
 ```python
 import requests
 from requests_arcgis_auth import ArcGISPortalTokenAuth
