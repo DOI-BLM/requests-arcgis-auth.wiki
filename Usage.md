@@ -1,21 +1,31 @@
-# ArcGIS for Server "Token Authentication" Usage:
-## Non-Session Based: 
+# Esri ArcGIS for Server Usage:
+## "Token Authentication"
+### Non-Session Based: 
 ```python
 import requests
 from requests_arcgis_auth import ArcGISServerTokenAuth
-r = requests.get(r'https://host/arcgis/rest/services?f=json', auth=ArcGISServerTokenAuth(username,password))
+r = requests.get(r'https://host/arcgis/rest/services?f=json', auth = ArcGISServerTokenAuth(username,password))
 ```
 
-## Session Based:
+### Session Based:
 ```python
 import requests
 from requests_arcgis_auth import ArcGISServerTokenAuth
 s = requests.Session()
-s.auth=ArcGISServerTokenAuth(username,password)
+s.auth = ArcGISServerTokenAuth(username,password)
 r = s.get(r'https://host/arcgis/rest/services?f=json')
 ```
 
-# ArcGIS Online and Portal for ArcGIS "Token" Authentication Usage:
+# ArcGIS Online and Portal for ArcGIS Usage:
+## "Token" Authentication 
+### Non-Session Based:
+```python
+import requests
+from requests_arcgis_auth import ArcGISPortalTokenAuth
+r = requests.get(r'https://host/sharing/rest?f=json', auth = ArcGISPortalTokenAuth(username,password))
+```
+
+### Session Based:
 ```python
 import requests
 from requests_arcgis_auth import ArcGISPortalTokenAuth
@@ -23,6 +33,9 @@ s=requests.Session()
 s.auth = ArcGISPortalTokenAuth(username,password)
 r = s.get(r'https://host/sharing/rest?f=json')
 ```
+
+
+
 
 The authentication handler will acquire a token on the first request to the web-service endpoint.  This token will be added to all future requests to authenticate the request with the credentials supplied.  All requests will be forced to an HTTP POST (even if a GET was explicity called).  The handler tracks the token expiration and will re-aqcuire a new token if it has expired (for long running processes).  This handler will also handle HTTP re-directs.  
 
