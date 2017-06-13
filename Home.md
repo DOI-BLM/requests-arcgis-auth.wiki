@@ -13,4 +13,6 @@ Information about the Esri Portal for ArcGIS Token Authentication can be found a
 
 Information on python requests can be found at: http://docs.python-requests.org/en/master/
 
+OAuth2 via SAML authentication was developed based on https://www.prowestgis.com/there-and-back-again/
+
 The authentication handlers were developed and tested using the standard python installation bundled with Esri ArcGIS for Desktop 10.3.1 (2.7.8) and the requests API.  
